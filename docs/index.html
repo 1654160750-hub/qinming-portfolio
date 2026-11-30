@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" class="intro-lock">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,71 +12,8 @@
   <title>秦铭 · 个人作品集</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2311120f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23c7f000'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
-  <noscript><style>.intro{display:none!important}html.intro-lock{overflow:auto!important}</style></noscript>
 </head>
 <body>
-  <div class="intro" id="intro" role="dialog" aria-label="开场动画">
-    <div class="intro-shot intro-shot-a">
-      <figure class="intro-print">
-        <img class="intro-scene" src="media/intro-scene.webp" alt="" width="1200" height="1600">
-      </figure>
-      <span class="intro-vignette" aria-hidden="true"></span>
-      <p class="intro-caption" aria-hidden="true"><span>Qin Ming</span><span>Portfolio / 2026</span></p>
-    </div>
-    <div class="intro-shot intro-shot-b" aria-hidden="true">
-      <span class="intro-paper ip-a"></span>
-      <span class="intro-paper ip-b"></span>
-      <span class="intro-paper ip-c"></span>
-      <span class="intro-ground"></span>
-      <img class="intro-ip" src="media/intro-ip.webp" alt="" width="760" height="942">
-      <div class="intro-title">
-        <p class="intro-eyebrow">Portfolio / 2026</p>
-        <p class="intro-name">秦铭</p>
-        <p class="intro-en">QIN MING</p>
-        <p class="intro-sub">内容创作 · 剪辑 · 账号运营</p>
-      </div>
-    </div>
-    <div class="intro-wipe" aria-hidden="true"></div>
-    <button class="intro-skip" id="introSkip" type="button">跳过 <span>SKIP</span></button>
-    <span class="intro-grain" aria-hidden="true"></span>
-  </div>
-  <script>
-  (function () {
-    var intro = document.getElementById('intro');
-    if (!intro) return;
-    var root = document.documentElement;
-    var key = 'qm-intro-seen';
-    var seen = false;
-    try { seen = sessionStorage.getItem(key) === '1'; } catch (e) {}
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var timers = [];
-    var main = document.querySelector('main');
-    var nav = document.querySelector('.site-nav');
-    function unlock() {
-      root.classList.remove('intro-lock');
-      if (main) main.inert = false;
-      if (nav) nav.inert = false;
-    }
-    if (main) main.inert = true;
-    if (nav) nav.inert = true;
-    function close() {
-      timers.forEach(clearTimeout);
-      timers = [];
-      try { sessionStorage.setItem(key, '1'); } catch (e) {}
-      unlock();
-      intro.classList.add('is-leaving');
-      setTimeout(function () { intro.remove(); }, 760);
-    }
-    if (seen || reduce) { unlock(); intro.remove(); return; }
-    document.getElementById('introSkip').addEventListener('click', close);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') close();
-    });
-    timers.push(setTimeout(function () { intro.classList.add('stage-b'); }, 3000));
-    timers.push(setTimeout(function () { intro.classList.add('wipe-done', 'show-b'); }, 3880));
-    timers.push(setTimeout(close, 6800));
-  })();
-  </script>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <header class="site-nav" id="siteNav">
     <div class="nav-inner">
