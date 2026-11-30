@@ -13,8 +13,12 @@ window.SITE_CONTENT = {
     role: "编导 × 拍摄剪辑 × 新媒体运营",
     tagline: ["把镜头对准真实，", "把内容做成结果。"],
     intro: "网络与新媒体专业本科。做过教育、舞蹈艺考、家政等行业的账号与内容，独立负责口播、直播切片、宣传视频的脚本、拍摄、剪辑与运营，也做公众号、H5 和网页。",
-    portrait: "media/portrait-cut.png",
-    portraitAlt: "秦铭的个人照片",
+    portrait: "media/portrait-grad.webp",
+    portraitAlt: "秦铭的毕业照",
+    photos: [
+      { src: "media/portrait-grad.webp", alt: "秦铭的毕业照" },
+      { src: "media/portrait.webp", alt: "秦铭的证件照" }
+    ],
     chips: ["拍摄", "剪辑", "编导", "账号运营", "H5 / 网页"]
   },
   stats: [
@@ -23,9 +27,9 @@ window.SITE_CONTENT = {
     { value: "5000人", label: "线上直播运营" }
   ],
   actions: [
-    { label: "先看简历 ↓", href: "#resume", primary: true },
-    { label: "直接看作品 ↗", href: "#editing", primary: false },
-    { label: "与我联系 ✦", href: "#contact", primary: false }
+    { label: "先看简历", href: "#resume", primary: true, icon: "down" },
+    { label: "直接看作品", href: "#editing", icon: "arrow" },
+    { label: "与我联系", href: "#contact", icon: "arrow" }
   ],
   resume: {
     basics: [
@@ -133,24 +137,12 @@ window.SITE_CONTENT = {
       ]
     },
     {
-      id: "h5", no: "06", title: "H5 作品", en: "H5 STORY",
-      intro: "公益采访的日记式 H5。",
+      id: "more", no: "06", title: "H5 · APP · 自媒体", en: "MORE WORKS",
+      intro: "公益 H5、APP 产品概念和个人账号内容，翻页查看。",
+      layout: "carousel",
       items: [
-        { title: "《忆如康志愿札记》H5", platform: "H5 · 公益采访", description: "跟随大学生李华走进山东日照莒县「残疾人之家」，用日记式 H5 记录采访与志愿服务。独立完成的 H5 制作。", poster: "media/work-h5.webp", video: "", originalUrl: "", metrics: ["H5 制作", "公益采访"] }
-      ]
-    },
-    {
-      id: "app", no: "07", title: "APP 设计", en: "APP CONCEPT",
-      intro: "面向女性夜间出行安全的产品概念设计。",
-      items: [
-        { title: "执光者：女性夜间出行安全 APP", platform: "APP 设计 · 产品概念", description: "为降低女性走夜路危险系数设计的避风港式 APP。从「执光者」启动页到夜间陪伴功能，尝试用产品给出安全感。", poster: "media/work-app.webp", video: "", originalUrl: "", metrics: ["产品概念", "界面设计"] }
-      ]
-    },
-    {
-      id: "selfmedia", no: "08", title: "自媒体", en: "SELF MEDIA",
-      intro: "自己的账号，也在持续做内容。",
-      illo: "media/illo-selfmedia.png",
-      items: [
+        { title: "《忆如康志愿札记》H5", platform: "H5 · 公益采访", description: "跟随大学生李华走进山东日照莒县「残疾人之家」，用日记式 H5 记录采访与志愿服务。独立完成的 H5 制作。", poster: "media/work-h5.webp", video: "", originalUrl: "", metrics: ["H5 制作", "公益采访"] },
+        { title: "执光者：女性夜间出行安全 APP", platform: "APP 设计 · 产品概念", description: "为降低女性走夜路危险系数设计的避风港式 APP。从「执光者」启动页到夜间陪伴功能，尝试用产品给出安全感。", poster: "media/work-app.webp", video: "", originalUrl: "", metrics: ["产品概念", "界面设计"] },
         { title: "游戏内容创作", platform: "自媒体 · 游戏内容", description: "在个人账号发布游戏相关内容，单条视频获得 1.3 万次浏览与 1802 个点赞。", poster: "media/work-selfmedia.webp", video: "", originalUrl: "", metrics: ["1.3w 浏览", "1802 点赞"] }
       ]
     }

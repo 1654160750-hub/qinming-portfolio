@@ -28,9 +28,44 @@
   setText("#personIntro", data.person.intro);
   setText("#footerName", data.person.name);
 
-  const portrait = $("#portrait");
-  portrait.src = data.person.portrait;
-  portrait.alt = data.person.portraitAlt;
+  // 首屏照片：两张翻页展示
+  const photos = data.person.photos && data.person.photos.length
+    ? data.person.photos
+    : [{ src: data.person.portrait, alt: data.person.portraitAlt, fit: "cover" }];
+  const portraitPages = $("#portraitPages");
+  const pageEls = photos.map((photo, index) => {
+    const page = make("figure", "pf-page");
+    const img = document.createElement("img");
+    img.src = photo.src;
+    img.alt = photo.alt;
+    img.width = 900;
+    img.height = 1200;
+    img.loading = index ? "lazy" : "eager";
+    img.decoding = "async";
+    page.append(img);
+    page.addEventListener("click", () => {
+      setPhoto(index === photoIndex ? (index + 1) % photos.length : index);
+    });
+    portraitPages.append(page);
+    return page;
+  });
+  const photoCount = $("#portraitCount");
+  const photoPrev = $("#portraitPrev");
+  const photoNext = $("#portraitNext");
+  let photoIndex = 0;
+  function setPhoto(index) {
+    photoIndex = (index + photos.length) % photos.length;
+    pageEls.forEach((page, i) => page.classList.toggle("is-active", i === photoIndex));
+    photoCount.textContent = `${String(photoIndex + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
+  }
+  photoPrev.addEventListener("click", () => setPhoto(photoIndex - 1));
+  photoNext.addEventListener("click", () => setPhoto(photoIndex + 1));
+  if (photos.length < 2) {
+    photoPrev.hidden = true;
+    photoNext.hidden = true;
+    photoCount.hidden = true;
+  }
+  setPhoto(0);
 
   const chipRow = $("#personChips");
   data.person.chips.forEach(item => chipRow.append(make("span", "chip", item)));
@@ -42,10 +77,20 @@
     heroStats.append(card);
   });
 
+  const ACTION_ICONS = {
+    down: '<path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/>',
+    arrow: '<path d="M6.5 17.5 17.5 6.5M8.5 6.5h9v9"/>'
+  };
   const heroActions = $("#heroActions");
   data.actions.forEach(item => {
-    const link = make("a", `button-link${item.primary ? " primary" : ""}`, item.label);
+    const link = make("a", `button-link${item.primary ? " primary" : ""}${item.icon ? ` icon-${item.icon}` : ""}`);
     link.href = item.href;
+    link.append(make("span", "btn-label", item.label));
+    if (item.icon) {
+      const badge = make("span", "btn-icon");
+      badge.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ACTION_ICONS[item.icon] || ACTION_ICONS.arrow}</svg>`;
+      link.append(badge);
+    }
     heroActions.append(link);
   });
 
@@ -160,7 +205,97 @@
     return card;
   }
 
+  function pagerStage(section) {
+    const pager = make("div", "pager");
+    const stage = make("div", "pager-stage");
+    const media = make("div", "pager-media");
+    const info = make("aside", "pager-info");
+    const platform = make("p", "pager-index");
+    const title = make("h3");
+    const desc = make("p", "pager-desc");
+    const metrics = make("div", "metric-row");
+    const link = make("a", "source-link", "查看原作 ↗");
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    info.append(platform, title, desc, metrics, link);
+    stage.append(media, info);
+
+    const controls = make("div", "pager-controls");
+    const prev = make("button", "pager-btn");
+    prev.type = "button";
+    prev.setAttribute("aria-label", "上一件作品");
+    prev.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>';
+    const next = make("button", "pager-btn");
+    next.type = "button";
+    next.setAttribute("aria-label", "下一件作品");
+    next.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg>';
+    const progress = make("div", "pager-progress");
+    const current = make("strong");
+    const total = make("span", "pager-total");
+    const dots = make("div", "pager-dots");
+    progress.append(current, make("span", "pager-slash", "/"), total, dots);
+    controls.append(prev, progress, next);
+    pager.append(stage, controls);
+
+    let pageIndex = 0;
+    const dotEls = section.items.map((item, index) => {
+      const dot = make("button", "pager-dot");
+      dot.type = "button";
+      dot.setAttribute("aria-label", `查看第 ${index + 1} 件作品`);
+      dot.addEventListener("click", () => render(index));
+      dots.append(dot);
+      return dot;
+    });
+    total.textContent = String(section.items.length).padStart(2, "0");
+
+    function render(index) {
+      const item = section.items[index];
+      media.replaceChildren();
+      if (usableUrl(item.video)) {
+        const video = document.createElement("video");
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        if (item.poster) video.poster = item.poster;
+        video.src = item.video;
+        video.setAttribute("aria-label", `播放：${item.title}`);
+        media.append(video);
+      } else if (item.poster) {
+        const image = document.createElement("img");
+        image.src = item.poster;
+        image.alt = `${item.title} 作品封面`;
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.width = 1200;
+        image.height = 750;
+        media.append(image);
+      }
+      platform.textContent = item.platform;
+      title.textContent = item.title;
+      desc.textContent = item.description;
+      metrics.replaceChildren(...(item.metrics || []).map(metric => make("span", "metric-chip", metric)));
+      const hasSource = usableUrl(item.originalUrl);
+      link.hidden = !hasSource;
+      if (hasSource) link.href = item.originalUrl;
+      current.textContent = String(index + 1).padStart(2, "0");
+      dotEls.forEach((dot, i) => dot.classList.toggle("active", i === index));
+      prev.disabled = index === 0;
+      next.disabled = index === section.items.length - 1;
+      pageIndex = index;
+    }
+
+    prev.addEventListener("click", () => {
+      if (pageIndex > 0) render(pageIndex - 1);
+    });
+    next.addEventListener("click", () => {
+      if (pageIndex < section.items.length - 1) render(pageIndex + 1);
+    });
+    render(0);
+    return pager;
+  }
+
   const workRoot = $("#workSections");
+  const totalSections = String(data.workSections.length + 4).padStart(2, "0");
   data.workSections.forEach((section, index) => {
     const scene = make("section", `work-section scene tone-${(index % 4) + 1}${index % 2 ? " alt" : ""}`);
     scene.id = section.id;
@@ -169,7 +304,7 @@
     const headingText = make("div", "heading-text");
     const crown = make("div", `crown${section.en.length > 12 ? " long" : ""}`, section.en);
     crown.dataset.shadow = section.en;
-    headingText.append(make("p", "eyebrow", `${section.no} / 09`), crown, make("h2", "", section.title));
+    headingText.append(make("p", "eyebrow", `${section.no} / ${totalSections}`), crown, make("h2", "", section.title));
     if (section.intro) headingText.append(make("p", "", section.intro));
     heading.append(headingText);
     if (section.illo) {
@@ -186,10 +321,14 @@
       heading.append(stage);
     }
     shell.append(heading);
-    const single = section.items.length === 1;
-    const grid = make("div", single ? "work-feature" : "work-grid");
-    section.items.forEach(item => grid.append(workCard(item)));
-    shell.append(grid);
+    if (section.layout === "carousel") {
+      shell.append(pagerStage(section));
+    } else {
+      const single = section.items.length === 1;
+      const grid = make("div", single ? "work-feature" : "work-grid");
+      section.items.forEach(item => grid.append(workCard(item)));
+      shell.append(grid);
+    }
     scene.append(shell);
     workRoot.append(scene);
   });
