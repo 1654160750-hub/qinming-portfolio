@@ -172,6 +172,21 @@
     accountGrid.append(card);
   });
 
+  // 提前缓冲：接近视口时再开始下载，避免用户点播放后才等
+  function eagerBuffer(video) {
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        if (!video.paused || video.currentTime > 0) return;
+        video.preload = "auto";
+        video.load();
+      });
+    }, { rootMargin: "800px 0px" });
+    io.observe(video);
+  }
+
   // 04–08 作品板块：剪辑 / 网页 / H5 / APP / 自媒体
   function workMedia(item) {
     const frame = make("div", "work-media");
@@ -183,6 +198,7 @@
       if (item.poster) video.poster = item.poster;
       video.src = item.video;
       video.setAttribute("aria-label", `播放：${item.title}`);
+      eagerBuffer(video);
       frame.append(video);
     } else if (item.poster) {
       const image = document.createElement("img");
@@ -273,6 +289,7 @@
         if (item.poster) video.poster = item.poster;
         video.src = item.video;
         video.setAttribute("aria-label", `播放：${item.title}`);
+        eagerBuffer(video);
         media.append(video);
       } else if (item.poster) {
         const image = document.createElement("img");
