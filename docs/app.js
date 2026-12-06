@@ -175,6 +175,8 @@
   // 提前缓冲：接近视口时再开始下载，避免用户点播放后才等
   function eagerBuffer(video) {
     if (!("IntersectionObserver" in window)) return;
+    const conn = navigator.connection;
+    if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ""))) return;
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
