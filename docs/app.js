@@ -141,6 +141,23 @@
   const accountGrid = $("#accountGrid");
   data.accounts.forEach(item => {
     const card = make("article", "account-card");
+    if (item.images && item.images.length) {
+      const shots = make("div", "account-shots");
+      shots.style.setProperty("--shots", String(item.images.length));
+      item.images.forEach((src, i) => {
+        const frame = make("figure", `account-shot account-shot-${i + 1}`);
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `${item.organization} 账号截图`;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.width = 720;
+        img.height = 655;
+        frame.append(img);
+        shots.append(frame);
+      });
+      card.append(shots);
+    }
     card.append(
       make("p", "account-period", item.period),
       make("h3", "", item.organization),
@@ -162,7 +179,7 @@
       const video = document.createElement("video");
       video.controls = true;
       video.playsInline = true;
-      video.preload = "none";
+      video.preload = "metadata";
       if (item.poster) video.poster = item.poster;
       video.src = item.video;
       video.setAttribute("aria-label", `播放：${item.title}`);
@@ -214,10 +231,7 @@
     const title = make("h3");
     const desc = make("p", "pager-desc");
     const metrics = make("div", "metric-row");
-    const link = make("a", "source-link", "查看原作 ↗");
-    link.target = "_blank";
-    link.rel = "noreferrer";
-    info.append(platform, title, desc, metrics, link);
+    info.append(platform, title, desc, metrics);
     stage.append(media, info);
 
     const controls = make("div", "pager-controls");
@@ -274,9 +288,6 @@
       title.textContent = item.title;
       desc.textContent = item.description;
       metrics.replaceChildren(...(item.metrics || []).map(metric => make("span", "metric-chip", metric)));
-      const hasSource = usableUrl(item.originalUrl);
-      link.hidden = !hasSource;
-      if (hasSource) link.href = item.originalUrl;
       current.textContent = String(index + 1).padStart(2, "0");
       dotEls.forEach((dot, i) => dot.classList.toggle("active", i === index));
       prev.disabled = index === 0;

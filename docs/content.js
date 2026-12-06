@@ -92,7 +92,8 @@ window.SITE_CONTENT = {
       description: "选题策划、短视频拍摄与内容更新，围绕舞蹈艺考测评与课堂场景产出内容。",
       metric: "10w+",
       metricLabel: "单条视频点赞量",
-      tags: ["双账号", "选题策划", "拍摄剪辑"]
+      tags: ["双账号", "选题策划", "拍摄剪辑"],
+      images: ["media/account-wuzhimei.webp", "media/account-yang.webp"]
     },
     {
       period: "2025.05 — 2025.11",
@@ -101,7 +102,8 @@ window.SITE_CONTENT = {
       description: "独立负责口播、直播切片、宣传视频的脚本、拍摄、剪辑与运营，并用数据复盘持续优化方向。",
       metric: "2000+",
       metricLabel: "2 个账号均从 0 涨粉至 2000+",
-      tags: ["起号", "口播", "数据复盘"]
+      tags: ["起号", "口播", "数据复盘"],
+      images: ["media/account-xdf.webp"]
     },
     {
       period: "2026.01 — 2026.05",
@@ -110,7 +112,8 @@ window.SITE_CONTENT = {
       description: "按平台特性差异化分发内容；主持学员毕业唱单直播，通过评论区、私信、直播建立用户留资闭环。",
       metric: "5000人",
       metricLabel: "线上直播运营与维护",
-      tags: ["4 平台", "直播", "留资闭环"]
+      tags: ["4 平台", "直播", "留资闭环"],
+      images: ["media/account-jialehui.webp"]
     }
   ],
   workSections: [
@@ -119,10 +122,10 @@ window.SITE_CONTENT = {
       intro: "知识类剪辑、品牌视频号封面与直播切片、口播视频。",
       illo: "media/illo-editing.png",
       items: [
-        { title: "北京舞之美：艺考 10w 赞视频", platform: "北京舞之美 · 舞蹈艺考", description: "舞蹈艺考类账号的选题、拍摄与剪辑，围绕艺考测评与课堂场景制作内容，产出单条点赞 10w+ 的爆款视频。", poster: "media/work-dance.webp", video: "", originalUrl: "", metrics: ["10w+ 点赞", "选题 / 拍摄 / 剪辑"] },
-        { title: "苹果为何会成为伊甸园禁果？", platform: "知识类 · 剪辑 / 封面", description: "知识类视频的剪辑与封面包装。用拼贴、手绘和高对比标题，把知识点变成愿意点开的画面。", poster: "media/work-knowledge.webp", video: "", originalUrl: "", metrics: ["剪辑", "封面包装"] },
-        { title: "新东方口播：教育是场马拉松", platform: "新东方 · 口播视频", description: "完成口播视频的拍摄与剪辑，处理人物状态、字幕节奏和画面包装，让长表达更适合短视频观看。", poster: "media/work-xdf.webp", video: "", originalUrl: "", metrics: ["拍摄", "剪辑"] },
-        { title: "联想智库视频号", platform: "品牌视频号 · 封面 / 直播切片", description: "为联想智库视频号制作封面并剪辑直播切片，把长直播内容拆成适合传播的短视频。", poster: "", video: "", originalUrl: "", metrics: ["封面制作", "直播切片"] }
+        { title: "北京舞之美：艺考 10w 赞视频", platform: "北京舞之美 · 舞蹈艺考", description: "舞蹈艺考类账号的选题、拍摄与剪辑，围绕艺考测评与课堂场景制作内容，产出单条点赞 10w+ 的爆款视频。", poster: "media/work-dance.webp", video: "https://github.com/1654160750-hub/qinming-portfolio/releases/download/media/wuzhimei.mp4", originalUrl: "", metrics: ["10w+ 点赞", "选题 / 拍摄 / 剪辑"] },
+        { title: "苹果为何会成为伊甸园禁果？", platform: "知识类 · 剪辑 / 封面", description: "知识类视频的剪辑与封面包装。用拼贴、手绘和高对比标题，把知识点变成愿意点开的画面。", poster: "media/work-knowledge.webp", video: "https://github.com/1654160750-hub/qinming-portfolio/releases/download/media/apple.mp4", originalUrl: "", metrics: ["剪辑", "封面包装"] },
+        { title: "新东方口播：教育是场马拉松", platform: "新东方 · 口播视频", description: "完成口播视频的拍摄与剪辑，处理人物状态、字幕节奏和画面包装，让长表达更适合短视频观看。", poster: "media/work-xdf.webp", video: "https://github.com/1654160750-hub/qinming-portfolio/releases/download/media/xdf.mp4", originalUrl: "", metrics: ["拍摄", "剪辑"] },
+        { title: "联想智库视频号", platform: "品牌视频号 · 封面 / 直播切片", description: "为联想智库视频号制作封面并剪辑直播切片，把长直播内容拆成适合传播的短视频。", poster: "media/work-lenovo.webp", video: "https://github.com/1654160750-hub/qinming-portfolio/releases/download/media/lenovo.mp4", originalUrl: "", metrics: ["封面制作", "直播切片"] }
       ]
     },
     {
